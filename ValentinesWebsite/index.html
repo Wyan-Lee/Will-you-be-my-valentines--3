@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Valentine</title>
+    <style>
+        body {
+            background-color: #fff0f5; /* Light Pink */
+            font-family: 'Times New Roman', serif;
+            text-align: center;
+            height: 100vh; /* Fallback */
+            height: 100dvh; /* Dynamic Height for Mobile Browsers */
+            overflow: hidden;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- Animations --- */
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            70% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(-2deg); }
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            40% { transform: scale(1); }
+            60% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes flash {
+            0% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        /* --- Page 1: The Question Card --- */
+        .card {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 40px 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 4px solid #fff;
+            z-index: 50; 
+            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            max-width: 90%; 
+            box-sizing: border-box;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #d63384;
+            margin-top: 0;
+            margin-bottom: 30px;
+            white-space: nowrap;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            margin-top: 20px;
+            flex-wrap: wrap; 
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Times New Roman', serif;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.5s backwards;
+            -webkit-tap-highlight-color: transparent; 
+        }
+
+        #yesBtn {
+            background-color: #ff69b4;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+            z-index: 20; 
+        }
+        
+        #yesBtn:hover { transform: scale(1.1) !important; }
+
+        #noBtn {
+            background-color: #e0e0e0;
+            color: #333;
+            position: relative; 
+        }
+
+        /* --- Floating Stickers --- */
+        .sticker-wrapper {
+            position: absolute;
+            padding: 8px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2); 
+            border-radius: 8px;     
+            animation: float 3s ease-in-out infinite;
+            z-index: 1; 
+            pointer-events: none;   
+            transform-origin: center;
+        }
+
+        .sticker-wrapper img {
+            display: block;
+            width: 150px;           
+            height: auto;
+            border-radius: 4px;
+        }
+
+        /* --- Page 2: Success Page --- */
+        #success-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #fff0f5;
+            z-index: 100;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sticker-p2 {
+            display: none; 
+            z-index: 101; 
+        }
+
+        .heart-container {
+            position: relative;
+            width: 700px; 
+            max-width: 90vw; 
+            height: auto;
+            aspect-ratio: 1/0.85; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 200; 
+            animation: popIn 0.8s forwards, heartbeat 1.5s ease-in-out infinite 1s;
+        }
+
+        .heart-svg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            fill: #ff0000;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));
+            z-index: 1;
+        }
+
+        .heart-text {
+            position: relative;
+            z-index: 2;
+            color: white;
+            padding: 10px;
+            margin-top: -10%; 
+            text-align: center;
+            width: 80%;
+        }
+
+        .heart-text h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin: 0 0 10px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            white-space: normal; 
+        }
+
+        .heart-text p {
+            font-size: 1.5rem;
+            margin: 0;
+            font-weight: bold;
+        }
+
+        /* --- Flashbang --- */
+        #flashbang {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            display: none;
+        }
+
+        /* --- Sticker Positions --- */
+        .s1 { top: 5%; left: 5%; animation-delay: 0s; }
+        .s2 { bottom: 5%; right: 5%; animation-delay: 1s; }
+        .s3 { top: 5%; right: 10%; animation-delay: 2s; }
+        .s4 { top: 10%; left: 10%; animation-delay: 0.5s; }
+        .s5 { bottom: 10%; left: 10%; animation-delay: 1.5s; }
+        .s6 { bottom: 10%; right: 10%; animation-delay: 2.5s; }
+
+        /* ========================================= */
+        /* === MOBILE RESPONSIVENESS (iPhone Fix) === */
+        /* ========================================= */
+        @media only screen and (max-width: 600px) {
+            .card {
+                padding: 30px 20px;
+                width: 85%;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+                white-space: normal; 
+                line-height: 1.3;
+            }
+
+            .sticker-wrapper img {
+                width: 85px; 
+            }
+            
+            .s2, .s6 { bottom: 12%; }
+
+            button {
+                padding: 12px 25px;
+                font-size: 1.2rem;
+            }
+
+            .heart-text h1 { font-size: 2.2rem; }
+            .heart-text p { font-size: 1rem; }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <div class="sticker-wrapper s1"><img src="sticker1.webp" alt="Sticker 1"></div>
+    <div class="sticker-wrapper s2"><img src="sticker2.webp" alt="Sticker 2"></div>
+    <div class="sticker-wrapper s3"><img src="sticker3.webp" alt="Sticker 3"></div>
+
+    <div class="sticker-wrapper sticker-p2 s4"><img src="sticker4.webp" alt="Sticker 4"></div>
+    <div class="sticker-wrapper sticker-p2 s5"><img src="sticker5.webp" alt="Sticker 5"></div>
+    <div class="sticker-wrapper sticker-p2 s6"><img src="sticker6.webp" alt="Sticker 6"></div>
+
+    <div id="flashbang"></div>
+
+    <div id="landing-page" class="card">
+        <h1>Would you be Wyan Lee's Valentine?</h1>
+        <div class="buttons">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <div id="success-page">
+        <div class="heart-container">
+            <svg class="heart-svg" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            
+            <div class="heart-text">
+                <h1>It’s a date! &lt;3</h1>
+                <p>I can't wait to take you to dinner on Feb 14th :3</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const landingPage = document.getElementById('landing-page');
+        const successPage = document.getElementById('success-page');
+        const flashbang = document.getElementById('flashbang');
+        const p2Stickers = document.querySelectorAll('.sticker-p2');
+        
+        const messages = [
+            "Are you sure?",
+            "Really sure?",
+            "Pookie please?",
+            "Don't do this to me!",
+            "I'm gonna cry..."
+        ];
+        
+        let clickCount = 0;
+        let yesScale = 1;
+
+        noBtn.addEventListener('click', () => {
+            clickCount++;
+            if (clickCount < 5) {
+                noBtn.innerText = messages[clickCount - 1]; 
+                yesScale += 0.3; 
+                yesBtn.style.transform = `scale(${yesScale})`;
+                moveNoButton();
+            } else {
+                clickCount = 0;
+                noBtn.innerText = "No";
+                yesScale = 1;
+                yesBtn.style.transform = `scale(1)`;
+                noBtn.style.position = 'relative';
+                noBtn.style.left = 'auto';
+                noBtn.style.top = 'auto';
+            }
+        });
+
+        function moveNoButton() {
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            
+            // Smaller buffer for mobile to allow more movement space
+            const buffer = windowWidth < 600 ? 50 : 100;
+            
+            const maxX = windowWidth - noBtn.offsetWidth - buffer;
+            const maxY = windowHeight - noBtn.offsetHeight - buffer;
+            
+            const safeMaxX = Math.max(10, maxX);
+            const safeMaxY = Math.max(10, maxY);
+            
+            const randomX = Math.random() * safeMaxX + (buffer / 2);
+            const randomY = Math.random() * safeMaxY + (buffer / 2);
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        yesBtn.addEventListener('click', () => {
+            flashbang.style.display = 'block';
+            flashbang.style.animation = 'flash 4s ease-out forwards';
+            landingPage.style.display = 'none';
+            successPage.style.display = 'flex';
+            p2Stickers.forEach(s => s.style.display = 'block');
+            launchConfetti();
+        });
+
+        function launchConfetti() {
+            var duration = 15 * 1000; 
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+            function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+    </script>
+</body>
+</html>
